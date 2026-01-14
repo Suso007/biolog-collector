@@ -1,0 +1,36 @@
+{
+  "name": "data-collector",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "ts-node src/index.ts",
+    "prisma:migrate": "npx prisma migrate dev",
+    "prisma:generate": "npx prisma generate",
+    "pm2:start": "pm2 start ecosystem.config.js",
+    "pm2:stop": "pm2 stop data-collector",
+    "pm2:restart": "pm2 restart data-collector",
+    "pm2:logs": "pm2 logs data-collector",
+    "pm2:status": "pm2 status",
+    "package": "node scripts/create-package.sh || powershell -File scripts/create-package.ps1"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "bullmq": "^5.66.2",
+    "busboy": "^1.6.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2",
+    "knex": "^3.0.1",
+    "pg": "^8.11.3",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@types/busboy": "^1.5.3",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.3",
+    "@types/uuid": "^10.0.0",
+    "prisma": "^5.22.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  }
+}

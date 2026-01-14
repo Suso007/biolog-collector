@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+npm-debug.log
+
+# Build outputs
+dist/
+
+# Environment files (should be set in docker-compose or runtime)
+.env
+.env.local
+.env.*.local
+
+# Git
+.git/
+.gitignore
+
+# Documentation
+README.md
+*.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Images and runtime data (should be mounted as volumes)
+data/
+images/
+
+# Testing
+coverage/
+.nyc_output/
+test/
+*.test.ts
+*.spec.ts
+
+# Temporary files
+tmp/
+temp/
+
+# Docker files
+Dockerfile
+docker-compose.yml
+.dockerignore

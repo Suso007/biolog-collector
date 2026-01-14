@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// This is the "Single" or "Master" table definition
+model BioLog {
+  id              String   @id @default(uuid())
+  employeeCode    String
+  punchDateTime   DateTime
+  downloadDate    DateTime @default(now())
+  cardNumber      String?
+  deviceName      String?
+  ipAddress       String?
+  attendanceStatus String?
+  subEventType    Int?
+  majorEventType  Int?
+  verificationType String?
+  deviceId        String?
+  
+  // Composite ID might be needed for partitioning, but for now we keep it simple
+  @@map("biolog")
+  //@@ignore // We tell Prisma to ignore this model for migrations if we handle partitions manually, 
+           // but for initial setup, we keep it and modify the migration SQL.
+}
